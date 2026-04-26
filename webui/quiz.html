@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>自测练习 - SmartEdu</title>
+  <link rel="stylesheet" href="/ui/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <style>
+    .quiz-page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .quiz-container {
+      background: #f7fbf8;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-title {
+      font-size: 1.5rem;
+      margin: 0;
+      color: #1b4332;
+    }
+
+    .progress-info {
+      color: #5c7264;
+    }
+
+    .question-card {
+      padding: 20px 0;
+    }
+
+    .question-text {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      line-height: 1.6;
+      color: #1a2e22;
+    }
+
+    .options-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .option-item {
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: white;
+    }
+
+    .option-item:hover {
+      border-color: #93c5a6;
+      background: #e8f4eb;
+    }
+
+    .option-item.selected {
+      border-color: #2d6a4f;
+      background: #e2efe4;
+    }
+
+    .option-item.correct {
+      border-color: #22c55e;
+      background: #dcfce7;
+    }
+
+    .option-item.wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+    }
+
+    .option-label {
+      display: inline-block;
+      width: 30px;
+      font-weight: bold;
+      color: #1a2e22;
+    }
+
+    .explanation {
+      margin-top: 20px;
+      padding: 16px;
+      background: #f4faf6;
+      border-radius: 8px;
+      border-left: 4px solid #2d6a4f;
+    }
+
+    .explanation h4 {
+      margin: 0 0 8px 0;
+      color: #1b4332;
+      font-size: 0.95rem;
+    }
+
+    .quiz-navigation {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #2d4a38;
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e8f4eb;
+    }
+
+    .btn-success {
+      background: #52b788;
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #2d6a4f;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .results-card {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .score-display {
+      font-size: 4rem;
+      font-weight: bold;
+      margin: 20px 0;
+      color: #2d6a4f;
+    }
+
+    .score-high { color: #22c55e; }
+    .score-medium { color: #f59e0b; }
+    .score-low { color: #ef4444; }
+
+    .topic-selector {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .topic-selector label {
+      margin-bottom: 0;
+    }
+  </style>
+  <script src="quiz.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>SmartEdu</h1>
+    <div class="toolbar">
+      <a href="/ui/index.html" style="text-decoration: none;">
+        <button type="button">知识图谱</button>
+      </a>
+      <a href="/ui/learner.html" style="text-decoration: none;">
+        <button type="button">学习者中心</button>
+      </a>
+      <a href="/ui/learning.html" style="text-decoration: none;">
+        <button type="button">学习页面</button>
+      </a>
+      <button type="button" class="primary">自测练习</button>
+    </div>
+  </header>
+  <main style="display: block; padding: 20px;">
+    <div class="quiz-page">
+      <div class="quiz-container">
+        <div class="topic-selector">
+          <label for="knowledgeSelect">选择题点：</label>
+          <select id="knowledgeSelect">
+            <option value="1">互联网的定义与特征</option>
+            <option value="2">互联网的译名与术语使用</option>
+            <option value="3">网络、互连网与互联网的核心区别</option>
+          </select>
+          <button type="button" class="btn primary" id="loadQuizBtn">开始答题</button>
+        </div>
+
+        <div id="quizArea">
+          <p class="empty">请选择一个知识点并开始答题。</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

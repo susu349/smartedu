@@ -1,0 +1,101 @@
+[project]
+name = "smartedu"
+version = "2.0.0"
+description = "智能 PDF 学习系统"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+  {name = "SmartEdu Team"}
+]
+keywords = ["education", "pdf", "knowledge-graph", "adaptive-learning"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Education",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "fastapi>=0.110.0",
+  "uvicorn[standard]>=0.27.0",
+  "pydantic>=2.6.0",
+  "pydantic-settings>=2.0.0",
+  "python-dotenv>=1.0.0",
+  "asyncmy>=0.2.9",
+  "langchain-core>=0.2.0",
+  "langchain-openai>=0.1.0",
+  "sentence-transformers>=2.6.0",
+  "scikit-learn>=1.4.0",
+  "torch>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4.0",
+  "pytest-asyncio>=0.21.0",
+  "pytest-cov>=4.1.0",
+  "httpx>=0.24.0",
+  "ruff>=0.3.0",
+  "mypy>=1.8.0",
+  "pre-commit>=3.6.0",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = [
+    "api*",
+    "agent*",
+    "algorithms*",
+    "app*",
+    "db*",
+    "env*",
+    "model*",
+    "security_logging*",
+    "src*",
+    "tool*",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "Q", "ANN", "S", "BLE", "FBT", "B", "A", "COM", "C4", "DTZ", "T10", "T20", "TCH", "EM", "EXE", "FA", "ISC", "ICN", "G", "INP", "PIE", "PT", "PYI", "RSE", "SIM", "SLF", "TID", "TRY", "YTT"]
+ignore = ["ANN101", "ANN102", "S101", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401", "F403"]
+"tests/*" = ["S101", "ANN201"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+indent-width = 4
+skip-magic-trailing-comma = false
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+check_untyped_defs = true
+ignore_missing_imports = true
+exclude = ["__pycache__", "venv", ".venv", "build", "dist"]
+
+[[tool.mypy.overrides]]
+module = "langchain.*"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+addopts = "-v --tb=short"
+markers = [
+  "unit: Unit tests",
+  "integration: Integration tests",
+  "e2e: End-to-end tests",
+]

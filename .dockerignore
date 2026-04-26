@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+.Python
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtualenv
+venv/
+env/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# Data
+data/
+*.pdf
+*.md
+
+# Tests
+.pytest_cache/
+htmlcov/
+
+# Docs/_build
+docs/_build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>知识图谱 - SmartEdu</title>
+    <link rel="stylesheet" href="/ui/style.css">
+    <style>
+        .main {
+            display: flex;
+            height: calc(100vh - 56px);
+        }
+        #graph-container {
+            flex: 1;
+            background: var(--graph-bg);
+        }
+        #sidebar {
+            width: 400px;
+            background: linear-gradient(180deg, #fafdf9 0%, #f3f9f4 100%);
+            padding: 20px;
+            border-left: 1px solid var(--border);
+            overflow-y: auto;
+            box-shadow: -6px 0 28px rgba(27, 67, 50, 0.06);
+        }
+        #sidebar h3 {
+            margin: 0 0 15px 0;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+        }
+        #detail-title {
+            font-weight: 650;
+            font-size: 1.05rem;
+            margin-bottom: 0.6rem;
+            line-height: 1.4;
+            color: #1b4332;
+        }
+        #detail-content {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #2d4a38;
+        }
+        .empty-state {
+            text-align: center;
+            color: var(--muted);
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+        .progress-info {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f4faf6;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+    </style>
+    <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js" defer></script>
+    <script src="graph.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>SmartEdu</h1>
+        <div class="toolbar">
+            <a href="/ui/index.html" style="text-decoration: none;">
+                <button type="button">知识图谱</button>
+            </a>
+            <button type="button" class="primary">知识点图谱</button>
+            <a href="/ui/learner.html" style="text-decoration: none;">
+                <button type="button">学习者中心</button>
+            </a>
+            <a href="/ui/learning.html" style="text-decoration: none;">
+                <button type="button">学习页面</button>
+            </a>
+            <a href="/ui/quiz.html" style="text-decoration: none;">
+                <button type="button">自测练习</button>
+            </a>
+            <label for="course-select">课程</label>
+            <select id="course-select">
+                <option value="">加载中...</option>
+            </select>
+            <button type="button" class="primary" id="load-btn">加载图谱</button>
+        </div>
+    </header>
+    <main style="display: flex; height: calc(100vh - 56px);">
+        <div id="graph-container"></div>
+        <div id="sidebar">
+            <h3>节点详情</h3>
+            <div id="detail-area">
+                <div class="empty-state">点击图谱节点查看详情</div>
+            </div>
+            <div class="progress-info" id="progress-info">
+                <strong>学习进度</strong><br>
+                <span id="progress-text">加载中...</span>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

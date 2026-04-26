@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SmartEdu - 课程知识图谱</title>
+    <link rel="stylesheet" href="/ui/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script
+      src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"
+      defer
+    ></script>
+    <script src="/ui/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>SmartEdu - 课程知识图谱</h1>
+      <div class="toolbar" style="display: flex; gap: 15px; align-items: center;">
+        <a href="/ui/pipeline.html" style="text-decoration: none;">
+          <button type="button" style="background: linear-gradient(135deg, #52b788, #2d6a4f); color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: bold;">
+            智能流水线
+          </button>
+        </a>
+        <div class="upload-book" title="上传教材 PDF，服务端解析后写入章/节/知识点并可在图中浏览">
+          <input
+            type="text"
+            id="newCourseName"
+            placeholder="新课程名称（可选）"
+            autocomplete="off"
+          />
+          <input type="file" id="pdfFile" accept=".pdf,application/pdf" hidden />
+          <button type="button" id="btnPickPdf">选择 PDF</button>
+          <button type="button" class="primary" id="btnUploadBook">上传并生成图谱</button>
+        </div>
+        <label for="courseSelect">课程</label>
+        <select id="courseSelect"></select>
+        <button type="button" class="primary" id="btnRefresh">加载图谱</button>
+        <button type="button" id="btnReloadList">刷新列表</button>
+        <span class="upload-status" id="uploadStatus" aria-live="polite"></span>
+      </div>
+    </header>
+    <main>
+      <div id="graph"></div>
+      <aside id="detail">
+        <h2>节点详情</h2>
+        <p class="empty" id="detailEmpty">点击图中节点查看标题与知识点正文。</p>
+        <div class="title" id="detailTitle" style="display: none"></div>
+        <div class="meta" id="detailMeta" style="display: none"></div>
+        <p class="slice-heading" id="detailSliceHeading" style="display: none">
+          切片原文
+        </p>
+        <div class="body" id="detailBody" style="display: none"></div>
+        <p class="hint">
+          顶部可<strong>上传 PDF 教材</strong>：自动解析入库并生成当前课程知识图谱。从左到右：<strong>课程 → 章</strong>；点章展开节，点节展开知识点。点<strong>节</strong>时右侧会加载该节
+          <strong>切片 Markdown</strong>；点知识点则看摘要与全文 JSON。一次只展开一章。连线为<strong>平滑曲线</strong>；可<strong>拖动节点</strong>（拖完若未展开，再点一次即可）。画布可拖拽；<strong>滚轮缩放</strong>（已关闭 vis 双击缩放以防白屏）。节点若粘在鼠标上按 <strong>Esc</strong>。
+        </p>
+      </aside>
+    </main>
+  </body>
+</html>
